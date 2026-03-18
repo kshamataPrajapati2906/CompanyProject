@@ -1,0 +1,14 @@
+﻿@model System.Data.DataTable
+
+<h3>Files</h3>
+
+<ul>
+    @foreach (System.Data.DataRow row in Model.Rows)
+    {
+        <li>
+            <a href="~/Uploads/@row["FileName"]" download>
+                @row["FileName"]
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,70 @@
+﻿@model System.Data.DataTable
+
+<div class="container mt-4">
+    <h2 class="mb-4">Company List</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (System.Data.DataRow row in Model.Rows)
+            {
+                bool? status = null;
+
+                if (row["Status"] != DBNull.Value)
+                {
+                    status = Convert.ToBoolean(row["Status"]);
+                }
+
+                <tr>
+                    <td>@row["Name"]</td>
+
+                    <td>
+                        @if (status == null)
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                        else if (status == true)
+                        {
+                            <span class="badge bg-success">Approved</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Disapproved</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (status != false)
+                        {
+                            <a class="btn btn-primary btn-sm"
+                               href="@Url.Action("GetFiles", "Company", new { id = row["Id"] })">
+                                Show
+                            </a>
+
+                            <a class="btn btn-success btn-sm"
+                               href="@Url.Action("UpdateStatus", "Company", new { id = row["Id"], status = true })">
+                                Approve
+                            </a>
+
+                            <a class="btn btn-danger btn-sm"
+                               href="@Url.Action("UpdateStatus", "Company", new { id = row["Id"], status = false })">
+                                Disapprove
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Disabled</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
